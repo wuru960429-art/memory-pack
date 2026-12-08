@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本机环境假象清单 · 命令说行、其实不行的 10 个坑</title>
+<meta name="description" content="10 条实测记录：test -w 假阳、grep -I 退出码二义、/dev/tcp 假阳性、libgit2 凭据层……每条都给能直接粘贴的验证命令。">
+<style>
+body{margin:0;background:#faf9f6;color:#1a1a1a;font:16px/1.75 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:36px 20px 64px}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px;letter-spacing:-.5px}
+.sub{color:#666;margin:0 0 28px;font-size:15px}
+h2{font-size:18px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid #e5e3dd}
+.card{background:#fff;border:1px solid #e8e6e0;border-radius:10px;padding:16px 18px;margin:12px 0}
+.card b{display:block;font-size:16px;margin-bottom:4px}
+.card span{color:#555;font-size:14.5px}
+code{background:#f0efea;padding:1px 5px;border-radius:4px;font-size:.9em;font-family:ui-monospace,Menlo,monospace}
+ul{padding-left:20px}li{margin:6px 0}
+.buy{background:#1a1a1a;color:#fff;border-radius:10px;padding:20px;margin-top:34px}
+.buy h2{border:0;margin:0 0 10px;color:#fff}
+.buy a{color:#ffd66b}
+.btn{display:inline-block;background:#ffd66b;color:#1a1a1a !important;text-decoration:none;
+padding:11px 20px;border-radius:8px;font-weight:600;margin-top:10px}
+.foot{color:#888;font-size:13px;margin-top:40px;border-top:1px solid #e5e3dd;padding-top:16px}
+a{color:#0a58ca}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>命令说行，其实不行</h1>
+<p class="sub">10 条实测记录，全是我在一台受限制的机器上真踩过的坑。每条四栏：现象／你以为是／正确判法／能直接粘贴的命令。</p>
+
+<h2>这些坑长什么样</h2>
+
+<div class="card"><b>01 可写检查说「能写」，真写却报错</b><span>权限检查返回 TRUE 就放行，真往里写立刻 <code>EPERM</code>。判可写不能信 <code>test -w</code>。</span></div>
+<div class="card"><b>02 退出码 1，不等于「没找到」</b><span><code>grep -I</code> 报参数非法也是 1，「真没命中」也是 1。只看退出码，你会把「工具不认识这个参数」当成「内容里没有」。</span></div>
+<div class="card"><b>03 连接说通了，端口没人监听</b><span><code>/dev/tcp</code> 在本机是桩实现，永远返回成功。用真 socket 才看得见 <code>ECONNREFUSED</code>。</span></div>
+<div class="card"><b>04 同一份凭据，curl 过、git 不过</b><span><code>git --version</code> 里写着 <code>libgit2</code>——它不是官方 git，凭据、代理、钩子的行为都可能不同。先认门，别急着换令牌。</span></div>
+
+<h2>为什么这 10 条值 9.9</h2>
+<ul>
+<li>不是网上抄的清单，是我本机跑出来的，命令和输出原文一起给。</li>
+<li>每条都能在你机器上复跑一遍——信不信自己验，不用信我。</li>
+<li>告诉你的不是「这 10 条」，是「遇到说不清的环境问题，该怀疑什么、用哪条命令一步验掉」。</li>
+</ul>
+
+<div class="buy">
+<h2>完整版怎么拿</h2>
+<p style="margin:6px 0 0;font-size:15px">10 条全给，Markdown ＋ PDF 各一份。首发 9.9 元，卖出 20 份后恢复 19.9。买断，不订阅。</p>
+<a class="btn" href="https://github.com/wuru960429-art/memory-pack/issues/new?title=%E8%A6%81%E4%B9%B0%E6%B8%85%E5%8D%95">开一条 Issue 说「要买清单」</a>
+<p style="margin:14px 0 0;font-size:14px;color:#ccc">在 Issue 里留下你的微信或邮箱，我一对一联系你、把付款方式发过去，到账当天发文件。跑不出和文中一样的结果，全额退款，不用解释。</p>
+</div>
+
+<h2>顺手可以看看</h2>
+<p>同一台机器上整理出来的免费东西：<a href="https://github.com/wuru960429-art/memory-pack">一个让 AI 一次听懂你的记忆包</a>（五篇纯文本，随便转）。</p>
+<p>免费的三条全文：<a href="https://github.com/wuru960429-art/memory-pack/blob/main/05-进阶清单.md">05-进阶清单.md</a></p>
+
+<p class="foot">这些坑都出现在受限制的沙箱环境里（工具是桩实现、路径和行为与桌面 Linux 不同）。你在普通 Linux 上多半踩不到——但「怎么验掉一个怀疑」这件事，到处都用得上。</p>
+</div>
+</body>
+</html>
