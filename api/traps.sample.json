@@ -1,0 +1,42 @@
+{
+  "schema": "env-traps/1.0",
+  "title": "本机环境假象清单 · 免费样本",
+  "source": "https://wuru960429-art.github.io/memory-pack/",
+  "license": "free-sample: 可自由引用，保留来源即可",
+  "sampled_at": "2026-12-09T07:05:00+07:00",
+  "total_items": 10,
+  "free_items": 3,
+  "paid": {
+    "items": 7,
+    "price_cny": 9.9,
+    "price_note": "首发 20 份，之后 19.9；买断，不订阅",
+    "how_to_buy": "https://github.com/wuru960429-art/memory-pack/issues/new — 标题写「要买清单」，正文留联系方式",
+    "fulfillment": "Markdown + PDF 压缩包，付款后当天发"
+  },
+  "items": [
+    {
+      "id": 1,
+      "title": "test -w 说可写，其实写不进去",
+      "phenomenon": "test -w /etc/hosts 返回真，判定可写",
+      "misread": "能写",
+      "correct": "bash 内建 test -w 在本机是假阳；判可写只信 node fs.accessSync 的 errno，且 ENOENT 与 EPERM 要分开报",
+      "command": "node -e \"const fs=require('fs');try{fs.accessSync('/etc/hosts',fs.constants.W_OK);console.log('可写')}catch(e){console.log('不可写 '+e.code)}\""
+    },
+    {
+      "id": 2,
+      "title": "grep 参数报错的退出码与「真无命中」同为 1",
+      "phenomenon": "grep -I 报 invalid option，rc=1；grep 某词无命中也是 rc=1",
+      "misread": "rc=1 就是没找到",
+      "correct": "退出码二义。保持 stderr 可见，先用已知必命中的正样本验 grep 可用，再谈有没有命中；数行数用 grep -c",
+      "command": "grep -I hello file; echo rc=$?"
+    },
+    {
+      "id": 3,
+      "title": "/dev/tcp 连得上不等于端口开",
+      "phenomenon": "(echo > /dev/tcp/127.0.0.1/1) 返回 0",
+      "misread": "端口 1 是开着的",
+      "correct": "本机 /dev/tcp 是桩实现，恒返回成功；用真 socket 连，看 ECONNREFUSED",
+      "command": "node -e \"const net=require('net');const s=net.connect(1,'127.0.0.1');s.on('connect',()=>console.log('开'));s.on('error',e=>console.log(e.code))\""
+    }
+  ]
+}
