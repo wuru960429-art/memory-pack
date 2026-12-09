@@ -23,10 +23,9 @@ curl -fsSL "$BASE/config.env" -o "$TEAM/tools/watchdog/config.env"
 curl -fsSL "$BASE/tasks.json" -o "$TEAM/tools/watchdog/tasks.json"
 curl -fsSL "$BASE/tg.mjs"     -o "$TEAM/tools/tg.mjs"
 chmod +x "$TEAM/tools/watchdog/watch.sh"
-# 把本地路径改成这台机器的路径
-sed -i "s#/home/dsh/Documents/iii#$TEAM#g" "$TEAM/tools/watchdog/watch.sh"
-# 这台机器上没有本机的余额查询脚本，先关掉余额那一项（值为 -1 时脚本会当「读不到」报 WARN）
-sed -i 's#^BAL_CHK=.*#BAL_CHK=""#' "$TEAM/tools/watchdog/watch.sh"
+# watch.sh 自己按脚本位置定位团队根目录（tools/watchdog/watch.sh 往上两级），
+# 所以不再需要按本机路径做 sed 替换。装在非标准位置就运行时给 TEAM_ROOT=<路径>。
+# 余额查询脚本默认留空（脚本会当读不到、报 WARN），有就 export BAL_CHK=<你的脚本>
 
 echo "[4/5] 每小时跑一次"
 ( crontab -l 2>/dev/null | grep -v watchdog || true; \
