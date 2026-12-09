@@ -100,14 +100,13 @@ DATA.questions.forEach(q => {
 
 function maybeScore() {
   if (answeredCount < 10) return;
-  const s = document.getElementById('score');
-  s.style.display = 'block';
-  s.innerHTML = `<b>你判断了 10 题</b><br>
-    其中 3 题可当场核对，你答对 <b>${correct} / 3</b>。<br>
-    另外 7 题你选了，但没答案可对——那 7 条正是付费清单里被钉死的部分。<br>
-    <span style="color:#666;font-size:14px">10 题全错的典型原因：把命令的返回值当成了真实结果。</span>`;
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  const picked = Object.keys(answered).map(k => k + ":" + (answered[k] ? "可信" : "不可信")).join(" ");
+  const body = encodeURIComponent("我跑完了 10 道自测。前 3 题可核对的答对 " + correct + "/3。\n我的选择：" + picked + "\n（第 4-10 题没有答案可对，我想看答案。）");
+  const url = "https://github.com/wuru960429-art/memory-pack/issues/new?title=" + encodeURIComponent("自测结果：答对" + correct + "/3") + "&body=" + body;
+  s.innerHTML = "<b>你判断了 10 题</b><br>其中 3 题可当场核对，你答对 <b>" + correct + " / 3</b>。<br>另外 7 题你选了，但没答案可对——那 7 条正是付费清单里被钉死的部分。<br><span style=\"color:#666;font-size:14px\">10 题全错的典型原因：把命令的返回值当成了真实结果。</span><div style=\"margin-top:12px\"><a href=\"" + url + "\" target=\"_blank\" style=\"font-size:14px\">→ 把这份结果发给作者（可选，公开在你的选择）</a></div>";
 }
-
 document.getElementById('buy').href = DATA.buy.issue_url;
 </script>
 </body></html>
