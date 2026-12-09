@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 写的脚本一跑就错？先查这 3 处（实测）</title>
+<meta name="description" content="脚本代码看着没问题、一跑就报错，多半不是代码脏，是命令在骗你。三条可复现的坑：test -w 假阳、grep 退出码 1 二义、/dev/tcp 恒成功。附可直接粘贴的验证命令。">
+<link rel="canonical" href="https://wuru960429-art.github.io/memory-pack/notes/ai-scripts-fail-3-places.html">
+<meta property="og:title" content="AI 写的脚本一跑就错？先查这 3 处">
+<meta property="og:description" content="三条可复现的坑，附可直接粘贴的命令。">
+<meta property="og:type" content="article">
+<style>
+body{margin:0;background:#faf9f6;color:#1a1a1a;font:16.5px/1.8 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:660px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:24px;line-height:1.35;margin:0 0 6px}
+.sub{color:#777;font-size:14px;margin:0 0 24px}
+pre{background:#f2f1ec;border-left:3px solid #bbb;padding:10px 12px;font-size:13px;
+font-family:ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+code{background:#f0efea;padding:1px 5px;border-radius:4px;font-size:.9em}
+h2{font-size:17px;margin:30px 0 10px;border-top:1px solid #e5e3dd;padding-top:18px}
+a{color:#0a58ca}
+.box{background:#fff;border:1px solid #e8e6e0;border-radius:10px;padding:16px;margin-top:32px}
+.cover{width:100%;border-radius:10px;margin:8px 0 20px}
+</style></head>
+<body><div class="wrap">
+<h1>AI 写的脚本一跑就错？先查这 3 处</h1>
+<p class="sub">实测记录 · 附可直接粘贴的命令 · 2026-12-09</p>
+
+<p>前几天一个脚本，代码我看了三遍，逻辑挑不出毛病，一跑就 <code>EPERM</code>。</p>
+<p>查了半天才发现：<strong>不是代码的问题，是命令在骗我。</strong></p>
+<p>这三条，你复制命令自己验一遍。</p>
+
+<h2>01 可写检查说「能写」，真写立刻报错</h2>
+<p>某些环境里 <code>test -w</code> 恒为真，它只查权限位，不看真实的挂载与策略。于是脚本放行，真的写入时立刻 <code>EPERM</code>。</p>
+<p>换 node 看 errno：</p>
+<pre>node -e "const fs=require('fs');try{fs.accessSync('/etc/hosts',fs.constants.W_OK);console.log('可写')}catch(e){console.log(e.code)}"</pre>
+<p>本机实测：<code>test -w</code> 说可写，这条命令回 <code>EPERM</code>。注意 <code>ENOENT</code>（不存在）和 <code>EPERM</code>（被拒）是两件事，必须分开报。</p>
+
+<h2>02 退出码 1 不等于「没找到」</h2>
+<p><code>grep -I</code> 报参数不支持时，退出码是 <strong>1</strong>；真没匹配到，退出码<strong>也是 1</strong>。两者靠退出码分不开，于是「工具不认这个参数」被当成「内容里没有」——静默漏行。</p>
+<p>先用一条必命中的样本验 grep 还活着：</p>
+<pre>grep root /etc/hosts; echo rc=$?</pre>
+<p>换 <code>grep -a</code> 在不少精简环境里同样报 <code>invalid option -- 'a'</code>，照抄会踩第二次。要数行数用 <code>grep -c</code> 并核对总数。</p>
+
+<h2>03 连得上不等于端口开着</h2>
+<p><code>(echo &gt; /dev/tcp/127.0.0.1/1)</code> 返回 0，看着像端口 1 开着——端口 1 几乎不可能开。有些环境里 <code>/dev/tcp</code> 是桩实现，恒返回成功。</p>
+<p>用真 socket 连，看 errno：</p>
+<pre>node -e "const net=require('net');const s=net.connect(1,'127.0.0.1');s.setTimeout(1500);s.on('connect',()=>{console.log('开');s.destroy()});s.on('error',e=>console.log('连不上 '+e.code));s.on('timeout',()=>{console.log('超时');s.destroy()})"</pre>
+<p>本机实测：<code>连不上 ECONNREFUSED</code>。</p>
+
+<h2>三条是同一类事故</h2>
+<p>命令没报错，环境骗了你。我踩的这类坑一共 10 条，整理成一份清单：每条都带实测时刻、命令原文、原始输出和返回码。</p>
+
+<div class="box">
+<h2 style="border:0;padding:0;margin:0 0 8px">完整清单</h2>
+<p>这页是其中三条。另外 7 条同样是「命令没报错、结果不可信」这一类，附复跑方式。</p>
+<p><a href="../index.html">全部说明</a> ｜ <a href="../kb/index.html">按报错查（10 条索引）</a></p>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle",
+"headline":"AI 写的脚本一跑就错？先查这 3 处",
+"description":"三条可复现的命令行假象：test -w 假阳、grep 退出码 1 二义、/dev/tcp 恒成功。",
+"datePublished":"2026-12-09",
+"author":{"@type":"Organization","name":"memory-pack"},
+"mainEntityOfPage":"https://wuru960429-art.github.io/memory-pack/notes/ai-scripts-fail-3-places.html"}
+</script>
+</div></body></html>
