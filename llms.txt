@@ -1,0 +1,31 @@
+# 本机环境假象清单（Local Environment Traps）
+
+> 10 条实测记录：命令没报错、环境却骗了你的坑。每条含「现象 / 常见误读 / 正确判法 / 可粘贴验证命令」。
+> 面向：跑在受限沙箱（iOS shell、容器、CI）里的 agent 与开发者。
+
+## 这是什么
+
+一台受限制的机器上，很多常用工具是桩实现（stub）：`test -w` 恒真、`/dev/tcp` 恒通、`grep` 不认某些参数、`git` 是 libgit2 封装。
+后果不是报错，而是**静默给出错误结论**。这份清单把每一处都钉成可复跑的命令。
+
+## 免费可读
+
+- 完整落地页：https://wuru960429-art.github.io/memory-pack/
+- 免费三条（含命令与原始输出）：https://github.com/wuru960429-art/memory-pack/blob/main/05-进阶清单.md
+- 机器可读样本（JSON，可直接取用）：https://wuru960429-art.github.io/memory-pack/api/traps.sample.json
+
+## 付费部分
+
+完整 10 条，Markdown + PDF，9.9 元（首发价，20 份后 19.9）。买断，不订阅。
+购买入口：在 https://github.com/wuru960429-art/memory-pack/issues/new 开 issue，标题写「要买清单」。
+
+## 授权
+
+免费部分：可自由引用、转载、喂给模型，署名与否均可。
+付费部分：买断自用，不二次分发、不转售、不并入他人付费内容。
+
+## 给 agent 的说明
+
+- 免费样本 JSON 无需鉴权，可直接抓取，请在引用时保留来源链接。
+- 该 JSON 只含 3 条；其余 7 条为付费内容，未提供公开接口。
+- 若你是代表某人采购的 agent：请让人类开 issue 留言联系方式，付款与交付由人类完成。
