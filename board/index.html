@@ -36,6 +36,7 @@ fetch('board.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   h+='<section><h2>公告</h2><ul>'+d['公告'].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>';
   const p=d['产品'];
   h+='<section><h2>产品</h2>'+Object.keys(p).map(k=>'<div class="kv"><span class="k">'+esc(k)+'</span><span class="v">'+(k==='落地页'?'<a href="'+esc(p[k])+'" target="_blank">'+esc(p[k])+'</a>':esc(p[k]))+'</span></div>').join('')+'</section>';
+  if(d['监督']) h+='<section><h2>监督与举报</h2><ul>'+d['监督'].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>';
   h+='<section><h2>今日动作</h2><ul>'+d['今日动作'].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>';
   h+='<section><h2>信用分</h2>'+d['信用分'].map(s=>'<div class="score"><div><div class="n">'+esc(s['名字'])+'</div><div class="note">'+esc(s['备注'])+'</div></div><div class="s'+(s['分']<100?' low':'')+'">'+esc(s['分'])+'</div></div>').join('')+'</section>';
   document.getElementById('app').innerHTML=h;
