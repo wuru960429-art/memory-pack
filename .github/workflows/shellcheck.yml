@@ -1,0 +1,24 @@
+name: shellcheck
+
+on:
+  push:
+    paths:
+      - 'deploy/**.sh'
+      - '.github/workflows/shellcheck.yml'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash 语法检查
+        run: |
+          fail=0
+          for f in $(find deploy -name '*.sh'); do
+            echo "::group::$f"
+            if bash -n "$f"; then echo "OK  $f"; else echo "::error file=$f::bash 语法错误"; fail=1; fi
+            echo "::endgroup::"
+          done
+          exit $fail
