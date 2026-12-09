@@ -4,11 +4,12 @@
 # 阈值在 tools/watchdog/config.env，改阈值不用改脚本。
 set -u
 
-ROOT=/home/dsh/Documents/iii
+# 团队根目录：默认取本脚本往上两级（tools/watchdog/watch.sh -> 团队根），可用 TEAM_ROOT 覆盖
+ROOT="${TEAM_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
 W="$ROOT/tools/watchdog"
 LOG="$ROOT/records/预警日志.md"
 STATE="$W/state.env"
-BAL_CHK=/home/dsh/Documents/deepseek-harness/default-workspace/tools/balance-trial-20261208/check.mjs
+BAL_CHK="${BAL_CHK:-}"   # 余额查询脚本路径，本机没有就留空（脚本会当读不到报 WARN）
 
 [ -f "$W/config.env" ] && . "$W/config.env"
 BAL_WARN=${BAL_WARN:-20}
@@ -26,9 +27,9 @@ BAL_NUM=$(printf '%s' "$BAL_LINE" | sed -n 's/.*BALANCE=ok \([0-9][0-9.]*\).*/\1
 [ -z "$BAL_NUM" ] && BAL_NUM="-1"
 
 # ---------- 2) 新鲜度（node 算毫秒差，bash 只拿数） ----------
-AGE_JSON=$(node -e '
+AGE_JSON=$(WATCH_RECORDS="$ROOT/records" node -e '
 const fs=require("fs"),p=require("path");
-const R="/home/dsh/Documents/iii/records";
+const R=process.env.WATCH_RECORDS;
 let newest=0;
 try{
   for(const f of fs.readdirSync(R)){
@@ -46,9 +47,9 @@ TEAM_H=$(printf '%s' "$AGE_JSON" | sed -n 's/.*"teamH":\([0-9.-]*\).*/\1/p')
 HB_H=$(printf '%s' "$AGE_JSON" | sed -n 's/.*"hbH":\([0-9.-]*\).*/\1/p')
 
 # ---------- 2.5) 逾期任务（tasks.json 里 deadline 已过且未完成） ----------
-OVERDUE=$(node -e '
+OVERDUE=$(WATCH_TASKS="$W/tasks.json" node -e '
 const fs=require("fs");
-const P="/home/dsh/Documents/iii/tools/watchdog/tasks.json";
+const P=process.env.WATCH_TASKS;
 let t=[];
 try{t=JSON.parse(fs.readFileSync(P,"utf8"))}catch(e){}
 const now=Date.now();
@@ -125,6 +126,9 @@ if [ "$NEED_SEND" = "1" ] && [ -n "${DSH_SECRET_TELEGRAM_BOT_TOKEN:-}" ]; then
 处置：$([ "$LEVEL" = "RED" ] && echo '冻结新活，只做核对与收尾' || echo '降速，先做不用花钱的整理')"
   printf '%s' "$DSH_SECRET_TELEGRAM_BOT_TOKEN" | node "$ROOT/tools/tg.mjs" send "$MSG" >/dev/null 2>&1 && LAST_SENT=$NOW
 fi
+# ---------- 7) 流量（GitHub traffic，失败不影响值守） ----------
+DSH_SECRET_GITHUB_PAT_PUBLISH="${DSH_SECRET_GITHUB_PAT_PUBLISH:-}" node "$ROOT/tools/watchdog/traffic.mjs" >/dev/null 2>&1 || true
+
 printf 'LAST_SIG=%q\nLAST_SENT=%s\nLAST_RUN=%s\n' "$SIG" "$LAST_SENT" "$NOW" > "$STATE"
 
 echo "$TS $LEVEL 余额=$BAL_NUM 团队=${TEAM_H}h 心跳=${HB_H}h 逾期=${OD_N:-0} 间隔=${GAP_MIN}分 ${REASON:+($REASON)} $([ "$NEED_SEND" = "1" ] && echo 已通知 || echo 未通知)"
