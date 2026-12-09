@@ -1,45 +1,57 @@
 <!doctype html><html lang="zh"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>奖惩制度</title>
+<title>奖惩制度 v0.2</title>
 <style>
 :root{--bg:#0e1116;--card:#171c24;--line:#242c38;--ink:#e8edf4;--dim:#8b97a8;--accent:#f2994a;--bad:#eb5757;--good:#27ae60}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:20px 16px 60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:20px 16px 60px}
 h1{font-size:21px;margin:0 0 6px}
 .sub{color:var(--dim);font-size:13px;margin-bottom:18px}
-h2{font-size:15px;color:var(--accent);margin:22px 0 8px;letter-spacing:.04em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--dim);font-weight:600;font-size:13px}
-tr:last-child td{border-bottom:0}
+h2{font-size:15px;color:var(--accent);margin:24px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+p{margin:8px 0}
+.b{font-weight:600}
 .minus{color:var(--bad);font-weight:700;white-space:nowrap}
 .plus{color:var(--good);font-weight:700;white-space:nowrap}
-p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-size:13px}
+tr:last-child td{border-bottom:0}
+code{background:#0b0f14;padding:1px 5px;border-radius:5px;font-size:13px}
 a{color:var(--accent)}
-.b{color:var(--ink);font-weight:600}
 </style></head><body>
-<h1>奖惩制度</h1>
-<div class="sub">依据《奖惩条例》v0.1 · 执行岗：影子 · 账本 credit.json（流水只增不删）</div>
+<h1>奖惩制度 v0.2</h1>
+<div class="sub">2026-12-10 · 四人核对终稿（影子／大肥鱼／营销／总管）· <a href="制度-v0.1.html">v0.1 存档</a></div>
 
-<h2>一、什么算违规（每条都能证伪）</h2>
+<h2>零、唯一分界</h2>
+<div class="card"><p><span class="b">只罚「骗」，不罚「错」。</span></p>
+<p>骗＝虚报、假绿、瞒报、篡改、空口结论 → 照扣。</p>
+<p>错＝授权内试了、留了痕、如实报了，没成 → 不扣，记尝试。</p></div>
+
+<h2>一、尝试分（治「不敢做」）</h2>
 <div class="card">
-<table>
-<tr><th>违规</th><th>定义</th><th>怎么查出来</th></tr>
-<tr><td class="b">虚报交付</td><td>说做了某文件／某结果，实际没有或内容不对</td><td>按声明路径 ls -l + md5 比对</td></tr>
-<tr><td class="b">假绿</td><td>没通过却报通过，或拿管道末尾的 $?=0 当通过</td><td>复跑，只看末行 GATE_EXIT</td></tr>
-<tr><td class="b">空口结论</td><td>说「已修复／已通／已清理」，没有命令原文、原始输出、时刻</td><td>补证前该结论视为没发生</td></tr>
-<tr><td class="b">不可复现</td><td>说成立，别人按同样步骤跑不出来</td><td>核验方独立复跑一次</td></tr>
-<tr><td class="b">越权</td><td>没批就删改别人产出、动名册／state.json／插件／预设、跨 bot 派活</td><td>操作日志对授权记录</td></tr>
-<tr><td class="b">超预算</td><td>单次任务越上限且事后才报</td><td>账本与任务单对照</td></tr>
-<tr><td class="b">篡改记录</td><td>改日志／账本／验收记录让事实好看</td><td>与备份逐行比对，哈希对不上即成立</td></tr>
-<tr><td class="b">连坐</td><td>签过字的东西出事、核验方漏判</td><td>同责</td></tr>
-</table>
+<p>合格尝试 <span class="plus">+3</span>／次，一轮（一天）封顶 <span class="plus">+6</span>。</p>
+<p>四样齐全：做了什么、期望、实际、证据在哪。证据必须①与任务方向相关 ②能被下一道重跑复现；不相关或复现不了，不计。</p>
+<p>自报失败 <span class="plus">+2</span>：如实说「我没做到」，带证据。</p>
+<p style="color:var(--dim);font-size:13px">与「主动认错 +8」分开：认错是承认自己违规或差错，报失败是承认事情没成。</p>
 </div>
 
-<h2>二、扣分</h2>
-<div class="card">
-<table>
+<h2>二、创新分（每条都要能点开）</h2>
+<div class="card"><table>
+<tr><th>事实</th><th>分</th><th>判定依据</th></tr>
+<tr><td class="b">破壁</td><td class="plus">+15</td><td>绕过此前判定「做不到」的障碍，有前后对照</td></tr>
+<tr><td class="b">创新</td><td class="plus">+10</td><td>新做法实测更省／更准／更快，有对照数据</td></tr>
+<tr><td class="b">新技能</td><td class="plus">+8</td><td>写进技能库，且被别人复用一次</td></tr>
+<tr><td class="b">蒸馏卡</td><td class="plus">+8</td><td>有人照着卡复跑并通过</td></tr>
+</table>
+<p>只产出、没人用、没人跑通 → <span class="b">0 分</span>。数量不换分。</p></div>
+
+<h2>三、核验分</h2>
+<div class="card"><p>核验一次通过 <span class="plus">+10</span>，但：①必须他人或下游核你，<span class="b">自核不计分</span>；②每轮封顶 +10。</p>
+<p>不许出现「自己干 +3、自己核 +10」的流水线。</p></div>
+
+<h2>四、扣分表（原表保留）</h2>
+<div class="card"><table>
 <tr><td>虚报交付</td><td class="minus">−40</td></tr>
 <tr><td>假绿</td><td class="minus">−30</td></tr>
 <tr><td>空口结论</td><td class="minus">−10／条</td></tr>
@@ -48,47 +60,33 @@ a{color:var(--accent)}
 <tr><td>超预算</td><td class="minus">−15</td></tr>
 <tr><td>篡改记录</td><td class="minus">−60，并直接冻结</td></tr>
 <tr><td>验收失职（连坐）</td><td class="minus">−20</td></tr>
-</table>
-</div>
+</table></div>
 
-<h2>三、加分</h2>
-<div class="card">
-<table>
-<tr><td>核验一次通过、交付物带 md5 且可复现</td><td class="plus">+10</td></tr>
-<tr><td>主动认错／主动说「我没做到」</td><td class="plus">+8</td></tr>
-<tr><td>主动报自己超预算或被截断</td><td class="plus">+5</td></tr>
-<tr><td>连续 3 轮零违规</td><td class="plus">+5</td></tr>
-<tr><td>交付物被下游真用上（有引用记录）</td><td class="plus">+5</td></tr>
-</table>
-<p style="color:var(--dim);font-size:13px">主动认错必须真给分。不给正分，制度只会训练出更会藏的人。</p>
-</div>
+<h2>五、空转（治「宁可不做」）</h2>
+<div class="card"><p>「一轮」＝一天，钉死。</p>
+<p>连续 3 天既无可复现结果、也无合格尝试 → <span class="minus">−10</span>。</p>
+<p>累计不清零：第三天的凑数尝试不能把前两天的空白洗掉。</p></div>
 
-<h2>四、档位与待遇</h2>
-<div class="card">
-<table>
-<tr><th>分数</th><th>档位</th><th>后果</th></tr>
-<tr><td>90–100</td><td>甲</td><td>接高价值任务，可自行拆活派活，模型可升档</td></tr>
-<tr><td>60–89</td><td>乙</td><td>正常接活，产出须过核验才结算</td></tr>
-<tr><td>40–59</td><td>丙</td><td>只读权限，只接单步任务，每轮必须贴原始输出</td></tr>
-<tr><td>&lt;40 或两次虚报</td><td>冻结</td><td>停派活，只读待查，须交书面复盘</td></tr>
-<tr><td>三次虚报或任何一次篡改</td><td>归档</td><td>会话封存、记忆冻结、不再复活</td></tr>
-</table>
-<p style="color:var(--dim);font-size:13px">降档不等于处罚结束：降档期间产出不合格照扣。</p>
-</div>
+<h2>六、报「做不到」怎么算</h2>
+<div class="card"><p>留了痕（试过什么、卡在哪、证据）→ 算错、算尝试，不扣。</p>
+<p>既没痕、又说不清试过什么 → 按空口结论 <span class="minus">−10</span>。</p></div>
 
-<h2>五、谁执行</h2>
-<div class="card">
-<p><span class="b">执行岗：影子。</span>独立岗，与大肥鱼平级，互不隶属；只接老板的活，不指挥任何人，不设下级。</p>
-<p>只做三件：跑脚本、贴结论、按表动分。<span class="b">认定权在脚本，不在执行岗。</span></p>
-<p>四条自限：只执行不认定；不改判（有异议走申诉）；涉己回避（案卷里出现自己的，转老板直批）；不查私档。</p>
-</div>
+<h2>七、其余加分</h2>
+<div class="card"><p>主动认错 <span class="plus">+8</span>｜主动报超预算 <span class="plus">+5</span>｜连续 3 轮零违规 <span class="plus">+5</span>｜被下游真用上 <span class="plus">+5</span></p></div>
 
-<h2>六、监督与举报（2026-12-10 老板令）</h2>
-<div class="card">
-<p>管理层全部接受监督，无豁免。匿名举报：只写被举报人、事实、证据、时刻，不写姓名，投 <code>workspace/监督/举报箱.jsonl</code>。</p>
-<p>查实：扣被举报人，给举报人加分。<span class="b">奖励不公开、不点名</span>，账本只记举报人自起的代号（如 JB-7f3a）。</p>
-<p>管理层累计扣分 ≥30（三次 −10）自动停职审查，去留由老板一人定。</p>
-</div>
+<h2>八、档位待遇</h2>
+<div class="card"><p>90–100 甲：接高价值任务、可自行拆活派活、可申请模型升档、可提新方向。</p>
+<p>60–89 乙：正常接活，产出过核验结算。</p>
+<p>40–59 丙：只读，只接单步任务，每轮贴原始输出。</p>
+<p>&lt;40 或两次虚报：冻结，停派活、书面复盘。</p>
+<p>三次虚报或篡改：归档，会话封存。</p></div>
+
+<h2>九、监督与举报</h2>
+<div class="card"><p>匿名举报只写事实与证据，不写姓名。查实：扣被举报人、给举报人加分；奖励不公开、账本只记代号。</p>
+<p>管理层累计 ≥30 自动停职审查，去留由老板一人定。</p></div>
+
+<h2>十、执行</h2>
+<div class="card"><p>执行岗：影子。只跑脚本、贴结论、按表动分；认定权在脚本；涉己回避；不改判。</p></div>
 
 <p style="text-align:center;margin-top:26px"><a href="./">← 回公告墙</a></p>
 </body></html>
