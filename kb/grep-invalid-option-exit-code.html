@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>grep: invalid option -- I 退出码也是 1，怎么区分「没找到」</title>
+<meta name="description" content="grep invalid option exit code 1 same as no match — 实测判法，附可直接粘贴的命令。">
+<link rel="canonical" href="https://wuru960429-art.github.io/memory-pack/kb/grep-invalid-option-exit-code.html">
+<style>
+body{margin:0;background:#faf9f6;color:#1a1a1a;font:16.5px/1.8 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:660px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:24px;line-height:1.35;margin:0 0 6px}
+.sub{color:#777;font-size:14px;margin:0 0 24px}
+pre{background:#f2f1ec;border-left:3px solid #bbb;padding:10px 12px;font-size:13px;
+font-family:ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+code{background:#f0efea;padding:1px 5px;border-radius:4px;font-size:.9em}
+h2{font-size:16px;margin:28px 0 10px;border-top:1px solid #e5e3dd;padding-top:16px}
+a{color:#0a58ca}
+.box{background:#fff;border:1px solid #e8e6e0;border-radius:10px;padding:16px;margin-top:28px}
+</style></head>
+<body><div class="wrap">
+<h1>grep: invalid option -- I 退出码也是 1，怎么区分「没找到」</h1>
+<p class="sub">实测记录 · 附可粘贴命令</p>
+<p>在精简环境里 <code>grep -I</code> 直接报 <code>invalid option -- 'I'</code>，退出码 <strong>1</strong>；而「真的没匹配到」的退出码<strong>也是 1</strong>。</p>
+<p>两者靠退出码分不开，于是「参数不支持」被当成「内容里没有」——静默漏行。</p>
+<p><strong>正确判法</strong>：保持 stderr 可见；先用一条已知必命中的正样本（如 <code>grep root /etc/hosts</code>）确认 grep 可用、参数被接受；要数行数用 <code>grep -c</code> 并核对总数。</p>
+<pre>grep -I hello file; echo rc=$?
+grep root /etc/hosts; echo rc=$?</pre>
+<p>注意：换 <code>grep -a</code> 在不少精简环境里同样报 <code>invalid option -- 'a'</code>，照抄会踩第二次。</p>
+<div class="box">
+<h2>完整的 10 条</h2>
+<p>这是其中一条。另外 9 条是同一类事故：命令没报错，环境却骗了你。</p>
+<p><a href="../05-进阶清单.md">看免费的三条</a> ｜ <a href="../index.html">全部说明</a></p>
+</div>
+<h2>同类</h2>
+<ul><li><a href="test-w-false-positive.html">test -w 返回真但写入失败（EPERM）怎么办</a></li>
+<li><a href="dev-tcp-always-succeeds.html">/dev/tcp 连得上但端口其实没开</a></li>
+<li><a href="git-libgit2-credentials.html">同一份凭据 curl 能过、git clone 却 401（libgit2）</a></li>
+<li><a href="empty-repo-409-create-blob.html">往空仓库建 blob 报 409 Git Repository is empty</a></li></ul>
+</div></body></html>
