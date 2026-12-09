@@ -13,6 +13,7 @@
 - 完整落地页：https://wuru960429-art.github.io/memory-pack/
 - 免费三条（含命令与原始输出）：https://github.com/wuru960429-art/memory-pack/blob/main/05-进阶清单.md
 - 机器可读样本（JSON，可直接取用）：https://wuru960429-art.github.io/memory-pack/api/traps.sample.json
+- 三条坑的单页（带命令，可直接读）：https://wuru960429-art.github.io/memory-pack/notes/ai-scripts-fail-3-places.html
 
 ## 付费部分
 
