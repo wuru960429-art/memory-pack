@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://wuru960429-art.github.io/memory-pack/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/dev-tcp-always-succeeds.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/ds-store-empty-dir-in-package.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/empty-repo-409-create-blob.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/exit-code-zero-empty-output.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/fine-grained-token-403.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/git-libgit2-credentials.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/grep-invalid-option-exit-code.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/pipe-swallows-exit-code.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/relative-path-wrong-root.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/kb/test-w-false-positive.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wuru960429-art.github.io/memory-pack/notes/ai-scripts-fail-3-places.html</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+</urlset>
