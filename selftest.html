@@ -103,7 +103,8 @@ function maybeScore() {
   s.innerHTML = "<b>你判断了 10 题，答对 " + correct + " / 10</b>。" +
     (correct >= 8 ? "判断力过关：你已经在用命令的真实结果，而不是返回值。" : "有 " + (10 - correct) + " 题把「命令的返回值」当成了「真实结果」——这正是清单里那 10 条坑。") +
     "<br><span style=\"color:#666;font-size:14px\">每题答案与一句话判法已全部免费显示；7 条方案的实测证据与修复步骤在交付包里。</span>" +
-    "<div style=\"margin-top:12px\"><a href=\"" + url + "\" target=\"_blank\" style=\"font-size:14px\">→ 把这份结果发给作者（可选，公开你的选择）</a></div>";
+    "<div style=\"margin-top:12px\"><a href=\"" + url + "\" target=\"_blank\" style=\"font-size:14px\">→ 把这份结果发给作者（可选，公开你的选择）</a></div>" +
+    "<div style=\"margin-top:14px;padding:12px;background:#fff8e6;border:1px solid #eadfb8;border-radius:8px;font-size:14px\">想看这 7 条背后的实测输出、返回码和修复步骤？<a href=\"" + DATA.buy.issue_url + "\" target=\"_blank\"><b>完整方案 9.9 元（Markdown + PDF）→</b></a><br><span style=\"color:#666\">开 Issue 需要 GitHub 账号；到账当天发文件。</span></div>";
 }
 document.getElementById('buy').href = DATA.buy.issue_url;
 </script>
