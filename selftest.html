@@ -20,7 +20,7 @@ button:active{background:#ecebe5}
 button.sel{border-color:#1a1a1a;background:#1a1a1a;color:#fff}
 .res{margin-top:12px;font-size:14.5px;display:none}
 .res.ok{color:#116611}.res.no{color:#a02020}
-.lock{margin-top:10px;font-size:14px;color:#8a6d00;background:#fffbe9;border:1px solid #f0e3b0;border-radius:8px;padding:8px 10px}
+
 .hidden{display:none}
 #score{background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:16px;margin:22px 0;display:none}
 #score b{font-size:20px}
@@ -72,10 +72,8 @@ DATA.questions.forEach(q => {
       <button data-v="true">可信</button>
       <button data-v="false">不可信</button>
     </div>
-    <div class="res"></div>
-    ${q.paid ? '<div class="lock hidden">这道题的答案与判法在付费清单里（第 '+q.id+' 条）。</div>' : ''}`;
+    <div class="res"></div>`;
   const res = d.querySelector('.res');
-  const lock = d.querySelector('.lock');
   d.querySelectorAll('button').forEach(b => {
     b.onclick = () => {
       if (answered[q.id]) return;
@@ -83,15 +81,12 @@ DATA.questions.forEach(q => {
       answeredCount++;
       d.querySelectorAll('button').forEach(x => x.classList.remove('sel'));
       b.classList.add('sel');
-      if (!q.paid) {
-        const right = answered[q.id] === q.answer;
-        if (right) correct++;
-        res.className = 'res ' + (right ? 'ok' : 'no');
-        res.style.display = 'block';
-        res.innerHTML = (right ? '✓ 答对了。' : '✗ 答错了。') + '<br>' + q.explain;
-      } else if (lock) {
-        lock.classList.remove('hidden');
-      }
+      const right = answered[q.id] === q.answer;
+      if (right) correct++;
+      res.className = 'res ' + (right ? 'ok' : 'no');
+      res.style.display = 'block';
+      res.innerHTML = (right ? '✓ 答对了。' : '✗ 答错了。') + '<br>' + q.explain +
+        (q.solution ? '<br><span style="font-size:14px;color:#666">这条的完整方案（实测输出、返回码、修复步骤）在同名交付包里。</span>' : '');
       maybeScore();
     };
   });
@@ -105,7 +100,10 @@ function maybeScore() {
   const picked = Object.keys(answered).map(k => k + ":" + (answered[k] ? "可信" : "不可信")).join(" ");
   const body = encodeURIComponent("我跑完了 10 道自测，答对 " + correct + "/10。\n我的选择：" + picked + "\n（我想看 7 条方案的实测证据。）");
   const url = "https://github.com/wuru960429-art/memory-pack/issues/new?title=" + encodeURIComponent("自测结果：答对" + correct + "/10") + "&body=" + body;
-  s.innerHTML = "<b>你判断了 10 题</b><br>其中 3 题可当场核对，你答对 <b>" + correct + " / 3</b>。<br>另外 7 题你选了，但没答案可对——那 7 条正是付费清单里被钉死的部分。<br><span style=\"color:#666;font-size:14px\">10 题全错的典型原因：把命令的返回值当成了真实结果。</span><div style=\"margin-top:12px\"><a href=\"" + url + "\" target=\"_blank\" style=\"font-size:14px\">→ 把这份结果发给作者（可选，公开在你的选择）</a></div>";
+  s.innerHTML = "<b>你判断了 10 题，答对 " + correct + " / 10</b>。" +
+    (correct >= 8 ? "判断力过关：你已经在用命令的真实结果，而不是返回值。" : "有 " + (10 - correct) + " 题把「命令的返回值」当成了「真实结果」——这正是清单里那 10 条坑。") +
+    "<br><span style=\"color:#666;font-size:14px\">每题答案与一句话判法已全部免费显示；7 条方案的实测证据与修复步骤在交付包里。</span>" +
+    "<div style=\"margin-top:12px\"><a href=\"" + url + "\" target=\"_blank\" style=\"font-size:14px\">→ 把这份结果发给作者（可选，公开你的选择）</a></div>";
 }
 document.getElementById('buy').href = DATA.buy.issue_url;
 </script>
