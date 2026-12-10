@@ -3,7 +3,7 @@
   "title": "本机环境假象清单 · 免费样本",
   "source": "https://wuru960429-art.github.io/memory-pack/",
   "license": "free-sample: 可自由引用，保留来源即可",
-  "sampled_at": "2026-12-09T07:05:00+07:00",
+  "sampled_at": "2026-12-10T21:03:05.712Z",
   "total_items": 10,
   "free_items": 3,
   "paid": {
@@ -11,7 +11,7 @@
     "price_cny": 9.9,
     "price_note": "首发 20 份，之后 19.9；买断，不订阅",
     "how_to_buy": "https://github.com/wuru960429-art/memory-pack/issues/new — 标题写「要买清单」，正文留联系方式",
-    "fulfillment": "Markdown + PDF 压缩包，付款后当天发"
+    "fulfillment": "7 条付费方案（实测输出+返回码+修复）Markdown + PDF，付款后当天发；10 题答案在 selftest.json 里全部免费。"
   },
   "items": [
     {
