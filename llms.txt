@@ -16,7 +16,7 @@ https://wuru960429-art.github.io/memory-pack/selftest.html
 机器可读版本（agent 直接取用）：
 https://wuru960429-art.github.io/memory-pack/api/selftest.json
 
-前 3 题当场给答案与判法；后 7 题答案在付费清单里。
+10 题答案与一句话判法全部免费（answer/explain 字段）；收费的是 7 条方案的实测证据与修复步骤。
 
 ## 免费可读
 
@@ -27,7 +27,7 @@ https://wuru960429-art.github.io/memory-pack/api/selftest.json
 
 ## 付费部分
 
-完整 10 条，Markdown + PDF，9.9 元（首发价，20 份后 19.9）。买断，不订阅。
+7 条完整方案（实测输出、返回码、平台差异、修复步骤），Markdown + PDF，9.9 元（首发价，20 份后 19.9）。买断，不订阅。
 购买入口：在 https://github.com/wuru960429-art/memory-pack/issues/new 开 issue，标题写「要买清单」。
 
 ## 授权
@@ -38,5 +38,5 @@ https://wuru960429-art.github.io/memory-pack/api/selftest.json
 ## 给 agent 的说明
 
 - 免费样本 JSON 无需鉴权，可直接抓取，请在引用时保留来源链接。
-- 该 JSON 只含 3 条；其余 7 条为付费内容，未提供公开接口。
+- 该 JSON 含全部 10 题答案；7 条方案的实测证据与修复步骤在付费交付包里。
 - 若你是代表某人采购的 agent：请让人类开 issue 留言联系方式，付款与交付由人类完成。
