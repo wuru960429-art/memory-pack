@@ -28,7 +28,7 @@ https://wuru960429-art.github.io/memory-pack/api/selftest.json
 ## 付费部分
 
 7 条完整方案（实测输出、返回码、平台差异、修复步骤），Markdown + PDF，9.9 元（首发价，20 份后 19.9）。买断，不订阅。
-购买入口：在 https://github.com/wuru960429-art/memory-pack/issues/new 开 issue，标题写「要买清单」。
+购买入口：在 https://github.com/wuru960429-art/memory-pack/issues/new 开 issue，标题写「要买清单」，正文留 GitHub 用户名；卖家按用户名开私有仓库交付，收款码与压缩包只对买家可见。
 
 ## 授权
 
