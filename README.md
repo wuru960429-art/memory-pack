@@ -1,3 +1,13 @@
+# memory-pack · 命令说行、其实不行
+
+给跑在沙箱、容器、CI、iOS shell 里的 agent 与开发者：**10 条实测过的静默失败**——命令不报错，结论是错的。每条给现象、正确判法、能直接粘贴复跑的命令。
+
+- 先测自己：10 题自测 https://wuru960429-art.github.io/memory-pack/selftest.html
+- 直接看答案：10 题答案全免费 https://wuru960429-art.github.io/memory-pack/
+- 7 条带实测输出、返回码、平台差异与修复步骤的，9.9 元；交付走 GitHub 私有仓库，只对买家开放
+
+---
+
 # 记忆包 1.0
 
 和 AI 一次说清自己：五篇纯文本，填完丢给任何 AI 都能用。
